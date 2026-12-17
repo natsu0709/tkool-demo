@@ -17,7 +17,7 @@
  * @value bottomRight
  * @option 左下
  * @value bottomLeft
- * @default topRight
+ * @default topLeft
  *
  * @param maxWidth
  * @text 最大の幅（px）
@@ -87,7 +87,7 @@
     "use strict";
     const PLUGIN = "TkoolMinimap";
     const prm = PluginManager.parameters(PLUGIN);
-    const POS = prm.position || "topRight";
+    const POS = prm.position || "topLeft";
     const MAX_W = Number(prm.maxWidth || 240);
     const MAX_H = Number(prm.maxHeight || 180);
     const MAX_CELL = Number(prm.maxCellSize || 8);
@@ -222,8 +222,8 @@
             const bw = w * this._cell + this._pad * 2;
             const bh = h * this._cell + this._pad * 2 + nameH;
             const m = 8;
-            // タッチ操作のメニューボタンと重ならないよう、上に置くときはボタンの分だけ下げる
-            const topM = ConfigManager.touchUI ? 56 : m;
+            // タッチ操作のメニューボタン（右上）と重ならないよう、右上に置くときはボタンの分だけ下げる
+            const topM = ConfigManager.touchUI && POS === "topRight" ? 56 : m;
             this.x = POS.includes("Right") ? Graphics.boxWidth - bw - m : m;
             this.y = POS.includes("bottom") ? Graphics.boxHeight - bh - m : topM;
             this._bw = bw; this._bh = bh;
